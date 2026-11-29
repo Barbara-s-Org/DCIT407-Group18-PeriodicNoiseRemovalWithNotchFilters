@@ -103,18 +103,24 @@
 ```
 .
 ├── README.md
+├── requirements.txt
 ├── data/
 │   ├── clean/          # original images
-│   └── noisy/          # images with synthetic periodic noise
+│   ├── noisy/          # images with synthetic periodic noise
+│   └── real/           # real scanned or printed images
 ├── notebooks/
-│   └── pipeline.ipynb
+│   └── pipeline.ipynb  # main pipeline notebook
 ├── src/
 │   ├── noise.py        # noise generation
 │   ├── fourier.py      # FFT utilities
 │   ├── filters.py      # notch filters
 │   ├── detect.py       # automatic peak detection
 │   └── metrics.py      # PSNR, SSIM, timing
+├── tests/              # small tests for each module
+├── docs/               # interfaces.md, notes, parameters
+├── demo/               # demo app
 ├── results/            # tables and figures
 ├── report/
+│   └── figures/
 └── slides/
 ```
