@@ -1,14 +1,19 @@
 # DCIT407 Group 18: Periodic Noise Removal with Notch Filters
 
 **Course:** DCIT407 Image Processing, Semester 1, 2026/27
-**Domain:** Restoration and analysis
-**Project #:** 18
+**Domain:** Restoration and analysis (Project 18)
 
 ## Project Overview
 
 **What we build:** A tool that removes stripes or moiré patterns from scanned or printed images in the Fourier domain.
 
-**Evaluation reference:** Clean original images, after adding synthetic periodic noise to them (PSNR/SSIM against the originals).
+**How it works:** Periodic noise shows up as bright spikes in the image's frequency spectrum. A notch filter blocks those spikes, and the inverse FFT gives back a clean image.
+
+**Evaluation reference:** Clean original images, after adding synthetic periodic noise to them. We measure how close each cleaned image is to its original with PSNR and SSIM.
+
+**Methods we compare**
+- Ideal vs Butterworth vs Gaussian notch filters
+- Manual vs automatic peak detection in the spectrum
 
 ## Deliverables
 
@@ -18,87 +23,61 @@
 
 ## Course Requirements
 
-- At least one quantitative result (PSNR/SSIM, processing time, etc.)
-- A comparison of at least two methods
-- 20-100 test images, each with a clean original. Dataset stated by Week 3.
+- At least one quantitative result (PSNR, SSIM, processing time) and a comparison of at least two methods
+- 20-100 test images, each with a clean original; dataset stated in `data/README.md`
 - Classical methods only. A small deep-learning baseline is allowed purely as a comparison.
 
-## Team Members and Roles
+## Team and Roles
 
-| # | Name | Student ID | Role |
-|---|------|-----------|------|
-| 1 | Barbara Elizabeth Korlekie Sackey | 22012722 | Project Lead and Integrator |
-| 2 | Roselyn Sakyi | 22012206 | Dataset Curator |
-| 3 | Henry Ampomah | 22047836 | Noise Generator |
-| 4 | Samuel Ampadu | 22024585 | Fourier Analyst |
-| 5 | Kelvin Yemoh Odoi | 22012509 | Ideal Notch Filter Developer |
-| 6 | Boadu-Acheampong Asante Yaw | 22152286 | Butterworth and Gaussian Filter Developer |
-| 7 | Lambert Klenam Nenemse | 22165472 | Auto Peak Detection Developer |
-| 8 | Glorious James Okyere | 22031299 | Evaluation Engineer |
-| 9 | Somuah Kofi Sasu | 22061652 | Experiment and Comparison Analyst |
-| 10 | Dzah Solomon Sampson Kofi | 22012447 | Report and Documentation Lead |
-| 11 | Thomas Theophilus Kwasi Kutin | 22045470 | Presentation and Demo Lead |
+| # | Role | Member | GitHub |
+|---|------|--------|--------|
+| 1 | Project Lead and Integrator | Barbara Elizabeth Korlekie Sackey | @barbarasackey |
+| 2 | Dataset Curator | Roselyn Sakyi | @Be-Linny |
+| 3 | Noise Generator | Henry Ampomah | @henryampomah |
+| 4 | Fourier Analyst | Samuel Ampadu | @psamm-y |
+| 5 | Ideal Notch Filter Developer | Kelvin Yemoh Odoi | @c8sts8qzxv-png |
+| 6 | Butterworth and Gaussian Filter Developer | Boadu-Acheampong Asante Yaw | @yawasante-dev |
+| 7 | Auto Peak Detection Developer | Lambert Klenam Nenemse | @Klenam07 |
+| 8 | Evaluation Engineer | Dzah Solomon Sampson Kofi | @ZiglaCity |
+| 9 | Experiment and Comparison Analyst | Somuah Kofi Sasu | @KofiSasu |
+| 10 | Report and Documentation Lead | Glorious James Okyere | @OkyereJames |
+| 11 | Presentation and Demo Lead | Thomas Theophilus Kwasi Kutin | @theThomas-tech |
 
-> Roles are a starting point and can be swapped to suit members' skills.
+## Schedule
 
----
+All tasks live in **GitHub Issues**, one per person per sprint or week, grouped under **Milestones**. Check your assigned issues there rather than in this file.
 
-## Milestones and Tasks
+| Milestone | Due | Goal |
+|-----------|-----|------|
+| Sprint 1: Foundations | Tue 1 Dec 2026 | Each person writes their own module and tests it on one image |
+| Sprint 2: Core methods working | Thu 3 Dec 2026 | Modules merged; filters work end to end; first manual vs auto comparison |
+| Sprint 3: Working pipeline end to end | Sun 6 Dec 2026 | v1 methods on the full set, results table, fresh-clone test |
+| Week 7: Working first pipeline | Fri 11 Dec 2026 | Fixes and checks; release tag v0.1 |
+| Weeks 8 to 10 | Weekly, Fridays | Harder noise, tuning, full evaluation, analysis |
+| Week 11: Results with evaluation | Fri 8 Jan 2027 | 1+ quantitative result, 2+ methods compared; draft report |
+| Week 12 | Fri 15 Jan 2027 | Polish, talk notes, rehearsal |
+| Week 13: Presentation | Week 13 | 10-minute presentation (10% of course grade) |
 
-### Week 3: Topic approval and dataset stated
+## How We Work
 
-- [ ] **Barbara:** Set up the shared repo and chat group; submit the topic and dataset statement.
-- [ ] **Boadu-Acheampong:** Gather 20-100 clean images (documents, photos, scans); record the source and licence.
-- [ ] **Roselyn:** Review the theory (FFT, centred spectrum, how stripes and moiré appear as spikes).
-- [ ] **Glorious and Lambert:** Read up on notch filter types and peak detection; shortlist the two methods to compare.
-- [ ] **Thomas:** Decide the evaluation metrics (PSNR, SSIM, time).
-- [ ] **Dzah, Kelvin, Henry, Somuah:** Check dataset quality; draft the report outline and a task tracker.
+1. **Pull first.** Run `git pull` before you start, every time.
+2. **Never push straight to `main`.** Make a branch named `role<N>/<sprint>-<short-name>`, for example `role3/sprint1-add-stripes`.
+3. **Work in your own files.** Each file in `src/` has an owner (named at the top of the file). In `src/filters.py`, Role 5 and Role 6 each keep to their own section.
+4. **Open a pull request** that says `Closes #<issue number>`. Your reviewer is the next role number (Role 11 is reviewed by Role 1). The reviewer approves and merges.
+5. **Check in on your issue.** Reply `started` when you begin, add a one-line update at the halfway point, and comment `blocked` if you are stuck.
+6. **Keep notebooks clean.** Restart and run all cells before committing a notebook.
 
-### Week 7: Working first pipeline
+## Quickstart
 
-- [ ] **Boadu-Acheampong:** Finish the noise generator (sinusoidal stripes at different frequencies and angles, moiré-like patterns); save noisy and clean pairs.
-- [ ] **Roselyn:** Build the FFT, spectrum display and inverse FFT module.
-- [ ] **Glorious:** Implement manual notch filtering, with at least one filter type working end to end.
-- [ ] **Lambert:** Implement a first version of automatic peak detection.
-- [ ] **Thomas:** Write the PSNR/SSIM function and a loop to run it over all image pairs.
-- [ ] **Dzah:** Test the first pipeline on a few images and log problems.
-- [ ] **Barbara:** Merge everything into one notebook; review the code.
-- [ ] **Kelvin:** Start the report (problem statement, introduction, method).
-- [ ] **Henry:** Start the slide template; sketch the demo app layout.
-- [ ] **Somuah:** Write the README details and make sure the code runs from scratch.
+```
+git clone https://github.com/Barbara-s-Org/DCIT407-Group18-PeriodicNoiseRemovalWithNotchFilters.git
+cd DCIT407-Group18-PeriodicNoiseRemovalWithNotchFilters
+pip install -r requirements.txt
+```
 
-### Week 11: Results with evaluation
+The main notebook is `notebooks/pipeline.ipynb` once the Project Lead has created it.
 
-- [ ] **Glorious:** Complete the ideal, Butterworth and Gaussian filters; tune radius and order.
-- [ ] **Lambert:** Finish the automatic method; measure peak detection quality and any removal of real image content.
-- [ ] **Dzah:** Run the full comparison (at least two methods across all noise types); try a few real scanned or printed images.
-- [ ] **Thomas:** Produce results tables, charts and processing times.
-- [ ] **Roselyn:** Make before/after spectrum figures for the report.
-- [ ] **Boadu-Acheampong:** Add harder cases (multiple frequencies, stronger noise); confirm the references are correct.
-- [ ] **Kelvin:** Write the results and limitations sections.
-- [ ] **Somuah:** Check reproducibility, fix bugs and compile the limitations list.
-- [ ] **Henry:** Build the slides with results, plus the demo app if included.
-- [ ] **Barbara:** Review the draft report and results against the course requirements (one quantitative result, two methods compared).
-
-### Week 13: Mini project presentation (10% of course grade)
-
-- [ ] **Henry and Barbara:** Finalize slides and run timed rehearsals.
-- [ ] **Kelvin and Somuah:** Polish and proofread the report; package the notebook, report and slides.
-- [ ] **Glorious and Lambert:** Present the methods.
-- [ ] **Roselyn and Boadu-Acheampong:** Present the problem, data and noise.
-- [ ] **Thomas and Dzah:** Present results and comparison.
-- [ ] **Henry and Barbara:** Intro, conclusion and demo.
-
-> The presentation is only 10 minutes, so consider narrowing the speakers to 4-5 people, with the rest as backup for questions.
-
----
-
-## Suggested Methods to Compare
-
-- Ideal vs Butterworth vs Gaussian notch filters
-- Manual vs automatic peak detection in the Fourier spectrum
-
-## Suggested Repository Structure
+## Repository Structure
 
 ```
 .
