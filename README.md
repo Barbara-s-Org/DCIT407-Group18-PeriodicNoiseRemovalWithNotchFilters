@@ -103,3 +103,11 @@ The main notebook is `notebooks/pipeline.ipynb` once the Project Lead has create
 │   └── figures/
 └── slides/
 ```
+
+ ## Role 10 - Report Quickstart (Sprint 1)
+
+Report outline and introduction live in `report/`:
+- `report/outline.md` - Full report structure
+- `report/introduction.md` - Introduction chapter
+
+To preview the report, open the files in `report/` on GitHub.
