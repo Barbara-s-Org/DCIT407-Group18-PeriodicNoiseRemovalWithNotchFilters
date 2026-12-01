@@ -9,6 +9,40 @@ import numpy as np
 
 # ===== IDEAL NOTCH (Role 5, issue [S1] R5) =====
 
+def ideal_notch_mask(shape, centers, radius):
+    """Create an ideal notch-reject mask for a centred Fourier spectrum.
+
+    Every supplied frequency centre and its symmetric partner are rejected.
+    Pixels whose Euclidean distance from either centre is <= radius are set
+    to zero; all other pixels remain one. Coordinates are (row, column).
+
+    Args:
+        shape: Image/spectrum shape (rows, columns).
+        centers: Iterable of (row, column) frequency-spike coordinates.
+        radius: Notch radius (non-negative).
+
+    Returns:
+        A float mask containing only 0.0 and 1.0, matching shape[:2].
+    """
+    if radius < 0:
+        raise ValueError("radius must be non-negative")
+    rows, cols = shape[:2]
+    y, x = np.ogrid[:rows, :cols]
+    mask = np.ones((rows, cols), dtype=float)
+
+    mid_r, mid_c = rows // 2, cols // 2
+    expanded_centers = set()
+    for r, c in centers:
+        r, c = int(r), int(c)
+        expanded_centers.add((r, c))
+        expanded_centers.add((2 * mid_r - r, 2 * mid_c - c))
+
+    for r, c in expanded_centers:
+        distance = np.sqrt((y - r) ** 2 + (x - c) ** 2)
+        mask[distance <= radius] = 0.0
+
+    return mask
+
 
 # ===== BUTTERWORTH AND GAUSSIAN NOTCH (Role 6, issue [S1] R6) =====
 
