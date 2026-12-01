@@ -50,8 +50,8 @@ All tasks live in **GitHub Issues**, one per person per sprint or week, grouped 
 | Milestone | Due | Goal |
 |-----------|-----|------|
 | Sprint 1: Foundations | Tue 1 Dec 2026 | Each person writes their own module and tests it on one image |
-| Sprint 2: Core methods working | Thu 3 Dec 2026 | Modules merged; filters work end to end; first manual vs auto comparison |
-| Sprint 3: Working pipeline end to end | Sun 6 Dec 2026 | v1 methods on the full set, results table, fresh-clone test |
+| Sprint 2: Core methods working | Fri 4 Dec 2026 | Modules merged; filters work end to end; first manual vs auto comparison |
+| Sprint 3: Working pipeline end to end | Tue 8 Dec 2026 | v1 methods on the full set, results table, fresh-clone test |
 | Week 7: Working first pipeline | Fri 11 Dec 2026 | Fixes and checks; release tag v0.1 |
 | Weeks 8 to 10 | Weekly, Fridays | Harder noise, tuning, full evaluation, analysis |
 | Week 11: Results with evaluation | Fri 8 Jan 2027 | 1+ quantitative result, 2+ methods compared; draft report |
