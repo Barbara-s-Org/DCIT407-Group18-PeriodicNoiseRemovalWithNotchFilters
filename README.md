@@ -27,6 +27,9 @@
 - 20-100 test images, each with a clean original; dataset stated in `data/README.md`
 - Classical methods only. A small deep-learning baseline is allowed purely as a comparison.
 
+Full official requirements: [docs/course/project_instructions.md](docs/course/project_instructions.md).
+How each role approaches its task: [docs/course/member_guide.md](docs/course/member_guide.md).
+
 ## Team and Roles
 
 | # | Role | Member | GitHub |
