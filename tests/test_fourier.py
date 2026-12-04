@@ -70,3 +70,27 @@ def test_rejects_non_2d_input():
         fft2c(np.zeros((4, 4, 3)))
     with pytest.raises(ValueError):
         apply_mask(np.zeros((4, 4)), np.ones((5, 5)))
+
+
+def test_plot_before_after_saves_a_2x2_figure(tmp_path):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from src.fourier import plot_before_after
+
+    img = _sample_image(64)
+    path = tmp_path / "fig.png"
+    fig = plot_before_after(img, img, path=path)
+    assert path.exists() and path.stat().st_size > 0
+    assert len(fig.axes) == 4
+
+
+def test_plot_before_after_zoom_crops_the_spectrum():
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from src.fourier import plot_before_after
+
+    img = _sample_image(64)
+    fig = plot_before_after(img, img, zoom=10)
+    assert fig.axes[2].images[0].get_array().shape == (21, 21)
