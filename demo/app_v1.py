@@ -30,7 +30,7 @@ def get_dev_image(key: str) -> np.ndarray:
 
 @st.cache_data
 def get_clean_file(name: str) -> np.ndarray:
-    """One of the 20 images in data/clean, as uint8 grayscale."""
+    """A clean dataset image as uint8 grayscale."""
     return np.asarray(Image.open(CLEAN_DIR / name).convert("L"), dtype=np.uint8)
 
 
