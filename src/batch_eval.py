@@ -22,7 +22,9 @@ import numpy as np
 from skimage import data, transform
 
 from src.filters import ideal_notch_mask
+from src.fourier import apply_mask
 from src.metrics import psnr, ssim, timed
+from src.noise import add_stripes
 
 CSV_COLUMNS = ["image_id", "noise_setting", "method", "detection",
                "psnr", "ssim", "time_s", "params"]
@@ -65,27 +67,24 @@ def spike_centers(shape, components):
     return [(rows // 2 + v, cols // 2 + u) for u, v, _ in components]
 
 
-# TODO: replace with src.noise (Role 3) once it is merged.
 def _make_noisy(clean, components, seed=NOISE_SEED):
     """Add the sine components to clean, then clip, round and store as uint8.
 
-    Phases come from one numpy generator seeded with `seed`, drawn in component order.
+    Uses src.noise.add_stripes (Role 3). Phases come from one numpy generator seeded
+    with `seed`, drawn in component order, as docs/experiments.md requires.
     """
-    rows, cols = clean.shape
-    y, x = np.mgrid[0:rows, 0:cols]
     rng = np.random.default_rng(seed)
-    noisy = clean.astype(np.float64)
+    noisy = np.asarray(clean, dtype=np.float64)
     for u, v, amplitude in components:
-        phase = rng.uniform(0, 2 * np.pi)
-        noisy = noisy + amplitude * np.sin(2 * np.pi * (u * x / cols + v * y / rows) + phase)
+        # (u, v) cycles per image -> add_stripes' (freq, angle); whole numbers are snapped back.
+        noisy = add_stripes(noisy, np.hypot(u, v), np.degrees(np.arctan2(v, u)),
+                            amplitude, seed=rng, clip=False)
     return np.clip(np.round(noisy), 0, 255).astype(np.uint8)
 
 
-# TODO: replace with src.fourier.fft2c / ifft2c (Role 4) once they are merged.
 def _apply_mask(img, mask):
     """Multiply the centred spectrum of img by mask and return the real inverse FFT."""
-    F = np.fft.fftshift(np.fft.fft2(img.astype(np.float64)))
-    return np.real(np.fft.ifft2(np.fft.ifftshift(F * mask)))
+    return apply_mask(np.asarray(img, dtype=np.float64), mask)
 
 
 # ----- Methods -----
