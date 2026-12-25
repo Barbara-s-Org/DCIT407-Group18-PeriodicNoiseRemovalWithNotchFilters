@@ -1,0 +1,5 @@
+"detection","noise_setting","images_tested","true_spikes","found","missed","detection_rate_pct","false_peaks","avg_false_peaks_per_image"
+"auto_log","N1","55","55","55","0","100","5738","104.33"
+"auto_mag","N1","55","55","55","0","100","2","0.04"
+"auto_log","N2","55","110","110","0","100","5839","106.16"
+"auto_mag","N2","55","110","110","0","100","0","0"
