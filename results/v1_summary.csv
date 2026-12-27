@@ -1,0 +1,17 @@
+noise_setting,method,detection,params,n,psnr,ssim,time_s,gain_db,worse
+N1,noisy,none,,20,25.57,0.511,0.0,0.0,0
+N1,ideal,manual,r=3,20,42.7,0.934,0.0771,17.13,0
+N1,butterworth,manual,r=5;n=2,20,41.36,0.934,0.1125,15.78,0
+N1,gaussian,manual,sigma=2,20,44.23,0.938,0.1011,18.66,0
+N1,ideal,auto_mag,r=3,20,42.7,0.934,0.1077,17.13,0
+N1,butterworth,auto_mag,r=5;n=2,20,41.36,0.934,0.1414,15.78,0
+N1,gaussian,auto_mag,sigma=2,20,44.23,0.938,0.1304,18.66,0
+N1,ideal,auto_log,r=3,20,28.48,0.845,1.2177,2.9,4
+N2,noisy,none,,20,20.92,0.26,0.0,0.0,0
+N2,ideal,manual,r=3,20,36.25,0.837,0.0948,15.32,0
+N2,butterworth,manual,r=5;n=2,20,36.04,0.84,0.1662,15.12,0
+N2,gaussian,manual,sigma=2,20,36.53,0.841,0.1373,15.6,0
+N2,ideal,auto_mag,r=3,20,36.25,0.837,0.1202,15.32,0
+N2,butterworth,auto_mag,r=5;n=2,20,36.04,0.84,0.1935,15.12,0
+N2,gaussian,auto_mag,sigma=2,20,36.53,0.841,0.1722,15.6,0
+N2,ideal,auto_log,r=3,20,27.73,0.812,1.2743,6.8,0
