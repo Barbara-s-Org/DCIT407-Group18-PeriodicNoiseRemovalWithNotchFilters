@@ -33,7 +33,7 @@ def ideal_notch_mask(shape, centers, radius):
     mid_r, mid_c = rows // 2, cols // 2
     expanded_centers = set()
     for r, c in centers:
-        r, c = int(r), int(c)
+        r, c = round(r), round(c)
         expanded_centers.add((r, c))
         expanded_centers.add((2 * mid_r - r, 2 * mid_c - c))
 
@@ -55,7 +55,7 @@ def _notch_centers(shape, centers):
     mid_r, mid_c = rows // 2, cols // 2
     expanded = set()
     for r, c in centers:
-        r, c = int(r), int(c)
+        r, c = round(r), round(c)
         expanded.add((r, c))
         expanded.add((2 * mid_r - r, 2 * mid_c - c))
     return expanded
