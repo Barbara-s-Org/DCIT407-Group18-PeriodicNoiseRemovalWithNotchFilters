@@ -247,8 +247,11 @@ because `ideal_notch_mask` builds a full-size distance array for each one.
 
 | # | Title | Owner | Severity |
 |---|-------|-------|----------|
-| #150 | `find_peaks` default threshold returns hundreds of false peaks on a log spectrum | Role 7 | High |
-| #151 | Detector removes real periodic content (T2 text lines) and finds peaks in noise-free images | Role 7 | High |
-| #152 | `find_peaks` never detects spikes within 10 px of the spectrum edge | Role 7 | Low |
-| #153 | `ideal_notch_mask` / `_notch_centers` truncate non-integer centres instead of rounding | Roles 5, 6 | Low |
-| #154 | Detector input is undefined: `src/fourier.py` empty, `docs/interfaces.md` missing | Roles 1, 4 | Medium |
+| #158 | `find_peaks` default threshold returns hundreds of false peaks on a log spectrum | Role 7 | High |
+| #159 | Detector removes real periodic content (T2 text lines) and finds peaks in noise-free images | Role 7 | High |
+| #160 | `find_peaks` never detects spikes within 10 px of the spectrum edge | Role 7 | Low |
+| #161 | `ideal_notch_mask` / `_notch_centers` truncate non-integer centres instead of rounding | Roles 5, 6 | Low |
+| #162 | Detector input is undefined: `src/fourier.py` empty, `docs/interfaces.md` missing | Roles 1, 4 | Medium |
+
+*Corrected in Sprint 3: this table first listed #150 to #154, which are other issues. The bugs are #158 to #162.
+Their status on `main` in Sprint 3 is in `results/v1_comparison.md`, section 3.*
