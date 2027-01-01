@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
 
-from src.noise import add_stripes, stripe_uv
+from src.noise import (NOISE_SETTINGS, add_moire, add_multi_frequency, add_stripes, draw_phases,
+                       make_noisy, spike_offsets, stripe_uv)
 
 
 def _sample_image(size=512):
@@ -113,3 +114,94 @@ def test_matches_batch_eval_placeholder(setting, calls):
     noisy = np.clip(np.round(noisy), 0, 255).astype(np.uint8)
 
     np.testing.assert_array_equal(noisy, _make_noisy(clean, NOISE_SETTINGS[setting], seed=407))
+
+
+# ----- Sprint 2: moire-like and multi-frequency noise -----
+
+def test_multi_frequency_n2_equals_two_add_stripes_calls():
+    clean = _sample_image()
+    rng = np.random.default_rng(407)
+    expected = add_stripes(clean, 48 * np.sqrt(2), 45, 25, seed=rng, clip=False)
+    expected = add_stripes(expected, 64, 90, 25, seed=rng, clip=False)
+    expected = np.clip(np.round(expected), 0, 255).astype(np.uint8)
+    np.testing.assert_array_equal(add_multi_frequency(clean, NOISE_SETTINGS["N2"], seed=407), expected)
+
+
+def test_add_moire_reproduces_n2():
+    clean = _sample_image()
+    np.testing.assert_array_equal(add_moire(clean, 48 * np.sqrt(2), 45, 64, 90, 25, seed=407),
+                                  make_noisy(clean, "N2"))
+
+
+def test_multi_frequency_clips_once_after_summing():
+    # Two waves that cancel exactly: clipping each one separately would leave a residue.
+    clean = np.full((64, 64), 250, dtype=np.uint8)
+    wave = add_multi_frequency(np.zeros((64, 64)), [(4, 0, 20)], seed=0, clip=False)
+    both = add_multi_frequency(clean, [(4, 0, 20)], seed=0, clip=False) - wave
+    np.testing.assert_allclose(both, clean)
+    assert add_multi_frequency(clean, [(4, 0, 20), (8, 0, 20)], seed=0).dtype == np.uint8
+
+
+@pytest.mark.parametrize("setting", list(NOISE_SETTINGS))
+def test_every_setting_puts_spikes_at_ground_truth(setting):
+    components = NOISE_SETTINGS[setting]
+    noise = add_multi_frequency(np.zeros((512, 512)), components, seed=407, clip=False)
+    expected = set(spike_offsets(components))
+    assert _spike_offsets(noise, len(expected)) == expected
+
+
+def test_spike_offsets_match_experiment_plan():
+    assert spike_offsets(NOISE_SETTINGS["N1"]) == [(0, 40), (0, -40)]
+    assert set(spike_offsets(NOISE_SETTINGS["N2"])) == {(48, 48), (-48, -48), (64, 0), (-64, 0)}
+
+
+def test_n3_spikes_do_not_overlap_n1_or_n2():
+    n3 = set(spike_offsets(NOISE_SETTINGS["N3"]))
+    others = set(spike_offsets(NOISE_SETTINGS["N1"])) | set(spike_offsets(NOISE_SETTINGS["N2"]))
+    assert n3.isdisjoint(others)
+    assert len(n3) == 6
+
+
+@pytest.mark.parametrize("setting, target_db", [("N1", 25.1), ("N2", 20.2), ("N3", 22.9)])
+def test_psnr_of_each_setting(setting, target_db):
+    # RMS of k sines of amplitude A is A*sqrt(k/2); N3: 15*sqrt(3/2) -> 22.9 dB.
+    clean = _sample_image()
+    assert _psnr(clean, make_noisy(clean, setting)) == pytest.approx(target_db, abs=0.3)
+
+
+@pytest.mark.parametrize("setting", list(NOISE_SETTINGS))
+def test_make_noisy_is_reproducible_from_seed(setting):
+    clean = _sample_image(128)
+    a = make_noisy(clean, setting, seed=407)
+    b = make_noisy(clean, setting, seed=407)
+    c = make_noisy(clean, setting, seed=1)
+    np.testing.assert_array_equal(a, b)
+    assert not np.array_equal(a, c)
+
+
+def test_draw_phases_are_the_phases_actually_used():
+    phases = draw_phases(2, seed=407)
+    y, x = np.mgrid[0:64, 0:64]
+    expected = (10 * np.sin(2 * np.pi * (3 * x / 64) + phases[0])
+                + 10 * np.sin(2 * np.pi * (5 * y / 64) + phases[1]))
+    got = add_multi_frequency(np.zeros((64, 64)), [(3, 0, 10), (0, 5, 10)], seed=407, clip=False)
+    np.testing.assert_allclose(got, expected, atol=1e-9)
+
+
+@pytest.mark.parametrize("setting", ["N1", "N2"])
+def test_make_noisy_matches_batch_eval(setting):
+    pytest.importorskip("skimage")
+    from src.batch_eval import NOISE_SETTINGS as BATCH_SETTINGS, _make_noisy
+
+    clean = _sample_image()
+    np.testing.assert_array_equal(make_noisy(clean, setting),
+                                  _make_noisy(clean, BATCH_SETTINGS[setting], seed=407))
+
+
+def test_bad_inputs_raise_value_error():
+    with pytest.raises(ValueError):
+        make_noisy(_sample_image(64), "N9")
+    with pytest.raises(ValueError):
+        add_multi_frequency(_sample_image(64), [])
+    with pytest.raises(ValueError):
+        add_multi_frequency(_sample_image(64), [(1, 2)])
